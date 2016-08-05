@@ -13,7 +13,7 @@ TensorOnSpark is distinguished for the following features:
 # SparkSession
 SparkSession is the core module of TensorOnSpark. Each TensorFlow session (including the graph and the associated parameter values) corresponds to an instance of SparkSession. SparkSession exposes to the users the single instance of the TensorFlow model graph and model parameters to the users. With SparkSession, users can build the training model exactly as if to build the TensorFlow learning model in the single computer, and let SparkSession handle the distributed training on the distributed RDD datasets and the synchronization of the distributed model parameter values. 
 
-## Architecture
+### Architecture
 The architecture of SparkSession is shown in Fig. 1. 
 
 ![SparkSession Architecture](http://i.cs.hku.hk/~fliang/project/tensorspark/figure/color_sparksession_arch.png)  
@@ -21,6 +21,7 @@ Fig. 1 Architecture of SparkSession
 
 SparkSession applies the master-slave architecture, where the master is the application master of a Spark job and the slaves are the Spark executors. The master maintains the single instance of the TensorFlow graph and parameter values and hosts the Tensor Parameter Server (TPS) for parallel parameter updating. Each worker feeds forward a partition of the RDD data as the training input and synchronizes with TPS periodically to update the trained parameter values. 
 
+### How it Work
 Before running a learning program, the user needs to build up the learning model and prepare the training input data for a model. 
 
 The construction of the model graph in the SparkSession master is exactly the same as building the TensorFlow graph, where the users define the variables and operations as the graph node with connections. 
@@ -36,7 +37,8 @@ The working procedures of training after the TensorFlow model is built are shown
 7. The input RDD data are repartitioned and re-sorted for the next epoch of training, starting from Step 4.
 
 In Step 5, the executors update the parameter values with the TPS at every milestone, but different executors need not wait for the each other to synchronize the parameters at the same milestone. Instead, different executors updates with TPS in the asynchronous style. In other words, executors of different milestones can update the parameters with TPS at the same time. 
-TPS controls the asynchronous parameter update via the flexible parameter combiners. TPS provides several efficient [built-in combiners] and allows user-defined ones. 
+TPS controls the asynchronous parameter update via the flexible parameter combiners. TPS provides several efficient [built-in combiners](https://github.com/liangfengsid/tensoronspark/wiki/Parameter-Server) and allows user-defined ones. 
 
+# Example
 
 (Cont.)Further details introduction of the running mechanism and design consideration are coming soon. 
