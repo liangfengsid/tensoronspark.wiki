@@ -8,5 +8,5 @@ SparkSession is the core module of TensorOnSpark. SparkSession exposes the singl
 
 The architecture of SparkSession is shown in Fig. 1. 
 
-![Architecture of SparkSession](http://i.cs.hku.hk/~fliang/project/tensorspark/figure/color_sparksession_arch.png)  
+![SparkSession Architecture](http://i.cs.hku.hk/~fliang/project/tensorspark/figure/color_sparksession_arch.png)  
 Fig. 1 Architecture of SparkSession 
