@@ -40,7 +40,7 @@ In Step 5, the executors update the parameter values with the TPS at every miles
 TPS controls the asynchronous parameter update via the flexible parameter combiners. TPS provides several efficient [built-in combiners](https://github.com/liangfengsid/tensoronspark/wiki/Parameter-Server) and allows user-defined ones. 
 
 # Example
-We demonstrate the use of TensorSpark with the example of MNIST. [MNIST](http://yann.lecun.com/exdb/mnist/) is the learning program that recognizes the handwriting digits from the images. We show a part of the MNIST program in TensorOnSpark and explain the codes in python. The full version can be found in [spark_mnist.py](https://github.com/liangfengsid/tensoronspark/blob/master/tensorspark/example/spark_mnist.py).
+The installation instruction can be found in the TensorOnSpark [homepage](https://github.com/liangfengsid/tensoronspark). We demonstrate the use of TensorSpark with the example of MNIST. [MNIST](http://yann.lecun.com/exdb/mnist/) is the learning program that recognizes the handwriting digits from the images. We show a part of the MNIST program in TensorOnSpark and explain the codes in python. The full version can be found in [spark_mnist.py](https://github.com/liangfengsid/tensoronspark/blob/master/tensorspark/example/spark_mnist.py).
 
 ```
 # Extract the images and labels from the file in HDFS
